@@ -14,7 +14,16 @@
     {
       "binding": "DB",
       "database_name": "random-sushi",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "65abeddf-55bc-47c7-abcc-1689c98f8043",
     },
   ],
+  "routes": [
+    { "pattern": "random.sushi.uekann.com", "custom_domain": true },
+    { "pattern": "fixed.sushi.uekann.com", "custom_domain": true }
+  ],
+  "vars": {
+    "ACCESS_ISSUER": "https://uekann.cloudflareaccess.com",
+    "ACCESS_AUD": "f8d7fba38e6de75cfccc0a45361804ad5862f7fb53ec1ef69116434741396096"
+  },
 }
+
