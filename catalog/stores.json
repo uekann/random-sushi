@@ -1,0 +1,2070 @@
+[
+  {
+    "id": "456",
+    "name": "関目店",
+    "source": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=456",
+    "updated": "2026-12-12",
+    "items": [
+      {
+        "name": "50％増量！ねぎまぐろ軍艦",
+        "category": "roll",
+        "price": 120,
+        "from": "2026-12-02",
+        "until": "2026-12-13"
+      },
+      {
+        "name": "瀬戸内産 生しらす包み",
+        "category": "roll",
+        "price": 130,
+        "from": "2026-12-02",
+        "until": "2026-12-20"
+      },
+      {
+        "name": "50％増量！かに風サラダ軍艦",
+        "category": "roll",
+        "price": 130,
+        "from": "2026-12-02",
+        "until": "2026-12-13"
+      },
+      {
+        "name": "50％増量！コーン軍艦",
+        "category": "roll",
+        "price": 130,
+        "from": "2026-12-02",
+        "until": "2026-12-13"
+      },
+      {
+        "name": "平日ランチ限定価格！鉄火巻",
+        "category": "roll",
+        "price": 160,
+        "lunchOnly": true
+      },
+      {
+        "name": "活〆ぶりとろ",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "スシロー海鮮巻き重ね(冬)",
+        "category": "roll",
+        "price": 190
+      },
+      {
+        "name": "人気3貫盛り(まぐろ・いか・えび)",
+        "category": "nigiri",
+        "price": 210,
+        "lunchOnly": true
+      },
+      {
+        "name": "通な3貫盛り(カツオタタキ・サバ・ホッキ貝)",
+        "category": "nigiri",
+        "price": 210,
+        "lunchOnly": true
+      },
+      {
+        "name": "北海道産 つぶ貝",
+        "category": "nigiri",
+        "price": 270,
+        "from": "2026-12-02",
+        "until": "2026-12-20"
+      },
+      {
+        "name": "のどぐろ炙り食べ比べ",
+        "category": "nigiri",
+        "price": 290,
+        "from": "2026-12-02",
+        "until": "2026-12-20"
+      },
+      {
+        "name": "国産ほたて貝柱食べ比べ",
+        "category": "nigiri",
+        "price": 370
+      },
+      {
+        "name": "とろとろ濃厚鶏ラーメン",
+        "category": "side",
+        "price": 520,
+        "from": "2026-12-02",
+        "until": "2027-01-05"
+      },
+      {
+        "name": "コク旨しょうゆ 鎌倉からあげ",
+        "category": "side",
+        "price": 420,
+        "from": "2026-12-02",
+        "until": "2026-12-27"
+      },
+      {
+        "name": "カリッと揚げた かりんとう饅頭",
+        "category": "dessert",
+        "price": 240,
+        "from": "2026-12-02",
+        "until": "2026-12-27"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボピック付き たまごサラダ軍艦",
+        "category": "roll",
+        "price": 210,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボピック付き サーモン明太マヨチーズ炙り",
+        "category": "nigiri",
+        "price": 250,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "可哀想に！コラボミニチャーム付き ねぎまぐろ手巻き",
+        "category": "roll",
+        "price": 490,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "可哀想に！コラボミニチャーム付き ホワイトチョコアイスエクレア",
+        "category": "dessert",
+        "price": 510,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ペプシコーラ",
+        "category": "soft",
+        "price": 1410,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ポップメロンソーダ",
+        "category": "soft",
+        "price": 1410,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ホワイトウォーター",
+        "category": "soft",
+        "price": 1410,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ホワイトソーダ",
+        "category": "soft",
+        "price": 1410,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ウーロン茶",
+        "category": "soft",
+        "price": 1410,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "炭焼きかつおたたき",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "赤えび",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "えび",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "たまご",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "生ハム",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "合鴨",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "黒門伊勢屋のわさびなす",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "サーモン＋たまご",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "えび＋サーモン",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "えび＋たまご",
+        "category": "nigiri",
+        "price": 130
+      },
+      {
+        "name": "オニオンサーモン",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "生えび",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "炙り赤えび塩レモン",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "えび チーズマヨ炙り",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "えび バジルマヨチーズ炙り",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "えびアボカド",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "天然アイスランド貝",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "煮あなご",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "合鴨チーズマヨ炙り",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "グリルチキン",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "なすの揚げびたしにぎり",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "厳選まぐろ赤身",
+        "category": "nigiri",
+        "price": 160
+      },
+      {
+        "name": "炙りサーモンバター醤油",
+        "category": "nigiri",
+        "price": 160
+      },
+      {
+        "name": "炙り赤えびバター醤油",
+        "category": "nigiri",
+        "price": 160
+      },
+      {
+        "name": "炙りえびバター醤油",
+        "category": "nigiri",
+        "price": 160
+      },
+      {
+        "name": "サーモンのサラダ寿司",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "赤貝",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "グリルチキンチーズマヨ サラダ寿司",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "〆さば",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "〆さば(ごま・ネギ)",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "甘えび",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "コウイカ",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "グリルチキンチーズマヨ炙り",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "こだわりハンバーグにぎり",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "こだわりチーズハンバーグにぎり",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "特ネタ中とろ",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "マーラー風かつおたたき揚げネギ添え",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "生サーモン",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "焼とろサーモン",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "おろし焼とろサーモン",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "マーラー風サーモン揚げネギ添え",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "活〆寒ぶり",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "天然いわし",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "天然いわし（ネギ・生姜）",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "えんがわ",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "大えび",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "マーラー風赤えび揚げネギ添え",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "マーラー風えび揚げネギ添え",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "たこ",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "うなぎの蒲焼き",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "上穴子",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "数の子",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "生ハム バジルモッツァレラ",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "サーモンアボカド",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "サーモン チーズマヨ炙り",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "サーモン バジルモッツァレラ",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "サーモン バジルマヨチーズ炙り",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "塩炙り活〆寒ぶり 1貫",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "活〆真鯛",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "柚子かつお醤油 漬け生サーモン",
+        "category": "nigiri",
+        "price": 220
+      },
+      {
+        "name": "柚子かつお醤油 漬け活〆真鯛",
+        "category": "nigiri",
+        "price": 240
+      },
+      {
+        "name": "炙りまるごと帆立バター醤油",
+        "category": "nigiri",
+        "price": 290
+      },
+      {
+        "name": "特ネタ大とろ",
+        "category": "nigiri",
+        "price": 370
+      },
+      {
+        "name": "特ネタ大とろ焦がし醤油",
+        "category": "nigiri",
+        "price": 370
+      },
+      {
+        "name": "国産ほたて貝柱",
+        "category": "nigiri",
+        "price": 370
+      },
+      {
+        "name": "じぶんでつくローセット",
+        "category": "nigiri",
+        "price": 600
+      },
+      {
+        "name": "ぷちローセット",
+        "category": "nigiri",
+        "price": 700
+      },
+      {
+        "name": "まぐろとろろ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "まぐろ納豆軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "まぐたく軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "アジアン風サーモン軍艦(シラチャーソース)",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "いかオクラめかぶ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "かにみそ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "たらマヨ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "数の子バラコ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "ミートボールマヨ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "ミートボール軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "ツナサラダ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "シーサラダ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "たまごサラダ軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "小粒納豆軍艦",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "小粒納豆巻(ネギ抜き)",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "きゅうり巻",
+        "category": "roll",
+        "price": 130
+      },
+      {
+        "name": "うずらフライ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "本ずわい蟹包み",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "海老フライ アボカドロール",
+        "category": "roll",
+        "price": 160
+      },
+      {
+        "name": "まぐろユッケ軍艦 卵黄醤油がけ",
+        "category": "roll",
+        "price": 190
+      },
+      {
+        "name": "数の子松前漬け軍艦",
+        "category": "roll",
+        "price": 190
+      },
+      {
+        "name": "まぐたく巻",
+        "category": "roll",
+        "price": 190
+      },
+      {
+        "name": "うにいか軍艦",
+        "category": "roll",
+        "price": 190
+      },
+      {
+        "name": "真たら白子軍艦",
+        "category": "roll",
+        "price": 190
+      },
+      {
+        "name": "鉄火巻",
+        "category": "roll",
+        "price": 210,
+        "outsideLunchOnly": true
+      },
+      {
+        "name": "いくら軍艦",
+        "category": "roll",
+        "price": 270
+      },
+      {
+        "name": "えび天うどん",
+        "category": "side",
+        "price": 390
+      },
+      {
+        "name": "かけうどん",
+        "category": "side",
+        "price": 250,
+        "weekdayOnly": true
+      },
+      {
+        "name": "あおさと海苔の赤だし",
+        "category": "side",
+        "price": 250
+      },
+      {
+        "name": "あさりの赤だし",
+        "category": "side",
+        "price": 270
+      },
+      {
+        "name": "魚のアラの赤だし",
+        "category": "side",
+        "price": 270
+      },
+      {
+        "name": "九条ねぎと松山あげの赤だし",
+        "category": "side",
+        "price": 280
+      },
+      {
+        "name": "えびレタスサラダ",
+        "category": "side",
+        "price": 320
+      },
+      {
+        "name": "枝豆",
+        "category": "side",
+        "price": 160
+      },
+      {
+        "name": "茶碗蒸し",
+        "category": "side",
+        "price": 290
+      },
+      {
+        "name": "あんかけ茶碗蒸し",
+        "category": "side",
+        "price": 300
+      },
+      {
+        "name": "かに身と柚子のせ あんかけ茶碗蒸し",
+        "category": "side",
+        "price": 310
+      },
+      {
+        "name": "モッツァレラチーズ天ぷら",
+        "category": "side",
+        "price": 320
+      },
+      {
+        "name": "かぼちゃの天ぷら",
+        "category": "side",
+        "price": 200
+      },
+      {
+        "name": "フライドポテト",
+        "category": "side",
+        "price": 210
+      },
+      {
+        "name": "どんぶりポテト",
+        "category": "side",
+        "price": 420
+      },
+      {
+        "name": "赤いかの唐揚げ",
+        "category": "side",
+        "price": 390
+      },
+      {
+        "name": "オニオンフライ",
+        "category": "side",
+        "price": 280
+      },
+      {
+        "name": "オニオンフライ＆ポテト",
+        "category": "side",
+        "price": 350
+      },
+      {
+        "name": "冬の山海の幸 天ぷら盛り(えび天)",
+        "category": "side",
+        "price": 460
+      },
+      {
+        "name": "まるごと海老の柚子こしょう天ぷら",
+        "category": "side",
+        "price": 420
+      },
+      {
+        "name": "生ビール ジョッキ",
+        "category": "alcohol",
+        "price": 630
+      },
+      {
+        "name": "生ビール グラス",
+        "category": "alcohol",
+        "price": 460
+      },
+      {
+        "name": "生貯蔵酒",
+        "category": "alcohol",
+        "price": 550
+      },
+      {
+        "name": "翠（SUI）",
+        "category": "alcohol",
+        "price": 430
+      },
+      {
+        "name": "レモンサワー",
+        "category": "alcohol",
+        "price": 430
+      },
+      {
+        "name": "角ハイボール",
+        "category": "alcohol",
+        "price": 430
+      },
+      {
+        "name": "オールフリー",
+        "category": "soft",
+        "price": 470
+      },
+      {
+        "name": "ペプシコーラ",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "ポップメロンソーダ",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "さわやか白ぶどう",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "さわやか白ぶどうソーダ",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "ホワイトウォーター",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "ホワイトソーダ",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "ウーロン茶",
+        "category": "soft",
+        "price": 230
+      },
+      {
+        "name": "ブラジル産豆 アイスコーヒー",
+        "category": "soft",
+        "price": 220
+      },
+      {
+        "name": "ブラジル産豆 ホットコーヒー",
+        "category": "soft",
+        "price": 220
+      },
+      {
+        "name": "ブラジル産豆 アイスカフェラテ",
+        "category": "soft",
+        "price": 250
+      },
+      {
+        "name": "ブラジル産豆 ホットカフェラテ",
+        "category": "soft",
+        "price": 250
+      },
+      {
+        "name": "まぜまぜ！バニラッぺ",
+        "category": "soft",
+        "price": 280
+      },
+      {
+        "name": "ポンジュース",
+        "category": "soft",
+        "price": 210
+      },
+      {
+        "name": "アップルジュース",
+        "category": "soft",
+        "price": 160
+      },
+      {
+        "name": "オレンジジュース",
+        "category": "soft",
+        "price": 160
+      },
+      {
+        "name": "ストロベリーバニラパフェ",
+        "category": "dessert",
+        "price": 360
+      },
+      {
+        "name": "こだわりのシルキーミルクレープ",
+        "category": "dessert",
+        "price": 260
+      },
+      {
+        "name": "ショコラケーキリッチ",
+        "category": "dessert",
+        "price": 310
+      },
+      {
+        "name": "カタラーナアイスブリュレ",
+        "category": "dessert",
+        "price": 300
+      },
+      {
+        "name": "クラシックプリン",
+        "category": "dessert",
+        "price": 260
+      },
+      {
+        "name": "わらび餅と大学芋のどっちも盛り",
+        "category": "dessert",
+        "price": 260
+      },
+      {
+        "name": "大学いも",
+        "category": "dessert",
+        "price": 160
+      },
+      {
+        "name": "京都峯嵐堂のわらびもち",
+        "category": "dessert",
+        "price": 180
+      },
+      {
+        "name": "フローズンマンゴー",
+        "category": "dessert",
+        "price": 180
+      },
+      {
+        "name": "北海道バニラアイス（カップ）",
+        "category": "dessert",
+        "price": 160
+      },
+      {
+        "name": "懐かしのメロンシャーベット",
+        "category": "dessert",
+        "price": 160
+      },
+      {
+        "name": "すし10種盛り",
+        "category": "nigiri",
+        "price": 770,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけラーメン",
+        "category": "nigiri",
+        "price": 870,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけうどん",
+        "category": "nigiri",
+        "price": 870,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋赤だし",
+        "category": "nigiri",
+        "price": 870,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 870,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけラーメン＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 970,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけうどん＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 970,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋赤だし＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 970,
+        "lunchOnly": true
+      },
+      {
+        "name": "サーモンとアボカドのポキ丼",
+        "category": "side",
+        "price": 720,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけラーメン",
+        "category": "side",
+        "price": 820,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけうどん",
+        "category": "side",
+        "price": 820,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋赤だし",
+        "category": "side",
+        "price": 820,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋茶碗蒸し",
+        "category": "side",
+        "price": 820,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけラーメン＋茶碗蒸し",
+        "category": "side",
+        "price": 920,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけうどん＋茶碗蒸し",
+        "category": "side",
+        "price": 920,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋赤だし＋茶碗蒸し",
+        "category": "side",
+        "price": 920,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼",
+        "category": "side",
+        "price": 670,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけラーメン",
+        "category": "side",
+        "price": 770,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけうどん",
+        "category": "side",
+        "price": 770,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋赤だし",
+        "category": "side",
+        "price": 770,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋茶碗蒸し",
+        "category": "side",
+        "price": 770,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけラーメン＋茶碗蒸し",
+        "category": "side",
+        "price": 870,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけうどん＋茶碗蒸し",
+        "category": "side",
+        "price": 870,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋赤だし＋茶碗蒸し",
+        "category": "side",
+        "price": 870,
+        "lunchOnly": true
+      }
+    ]
+  },
+  {
+    "id": "879",
+    "name": "新宿西口店",
+    "source": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=879",
+    "updated": "2026-12-12",
+    "items": [
+      {
+        "name": "50％増量！ねぎまぐろ軍艦",
+        "category": "roll",
+        "price": 140,
+        "from": "2026-12-02",
+        "until": "2026-12-13"
+      },
+      {
+        "name": "瀬戸内産 生しらす包み",
+        "category": "roll",
+        "price": 150,
+        "from": "2026-12-02",
+        "until": "2026-12-20"
+      },
+      {
+        "name": "50％増量！かに風サラダ軍艦",
+        "category": "roll",
+        "price": 150,
+        "from": "2026-12-02",
+        "until": "2026-12-13"
+      },
+      {
+        "name": "50％増量！コーン軍艦",
+        "category": "roll",
+        "price": 150,
+        "from": "2026-12-02",
+        "until": "2026-12-13"
+      },
+      {
+        "name": "平日ランチ限定価格！鉄火巻",
+        "category": "roll",
+        "price": 180,
+        "lunchOnly": true
+      },
+      {
+        "name": "活〆ぶりとろ",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "スシロー海鮮巻き重ね(冬)",
+        "category": "roll",
+        "price": 210
+      },
+      {
+        "name": "人気3貫盛り(まぐろ・いか・えび)",
+        "category": "nigiri",
+        "price": 230,
+        "lunchOnly": true
+      },
+      {
+        "name": "通な3貫盛り(カツオタタキ・サバ・ホッキ貝)",
+        "category": "nigiri",
+        "price": 230,
+        "lunchOnly": true
+      },
+      {
+        "name": "北海道産 つぶ貝",
+        "category": "nigiri",
+        "price": 290,
+        "from": "2026-12-02",
+        "until": "2026-12-20"
+      },
+      {
+        "name": "のどぐろ炙り食べ比べ",
+        "category": "nigiri",
+        "price": 310,
+        "from": "2026-12-02",
+        "until": "2026-12-20"
+      },
+      {
+        "name": "国産ほたて貝柱食べ比べ",
+        "category": "nigiri",
+        "price": 390
+      },
+      {
+        "name": "とろとろ濃厚鶏ラーメン",
+        "category": "side",
+        "price": 560,
+        "from": "2026-12-02",
+        "until": "2027-01-05"
+      },
+      {
+        "name": "コク旨しょうゆ 鎌倉からあげ",
+        "category": "side",
+        "price": 450,
+        "from": "2026-12-02",
+        "until": "2026-12-27"
+      },
+      {
+        "name": "カリッと揚げた かりんとう饅頭",
+        "category": "dessert",
+        "price": 270,
+        "from": "2026-12-02",
+        "until": "2026-12-27"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボピック付き たまごサラダ軍艦",
+        "category": "roll",
+        "price": 230,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボピック付き サーモン明太マヨチーズ炙り",
+        "category": "nigiri",
+        "price": 270,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "可哀想に！コラボミニチャーム付き ねぎまぐろ手巻き",
+        "category": "roll",
+        "price": 520,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "可哀想に！コラボミニチャーム付き ホワイトチョコアイスエクレア",
+        "category": "dessert",
+        "price": 550,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ペプシコーラ",
+        "category": "soft",
+        "price": 1440,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ポップメロンソーダ",
+        "category": "soft",
+        "price": 1440,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ホワイトウォーター",
+        "category": "soft",
+        "price": 1440,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ホワイトソーダ",
+        "category": "soft",
+        "price": 1440,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "第2弾 可哀想に！コラボマスコット付き ウーロン茶",
+        "category": "soft",
+        "price": 1440,
+        "from": "2026-12-09"
+      },
+      {
+        "name": "炭焼きかつおたたき",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "赤えび",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "えび",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "たまご",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "生ハム",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "合鴨",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "黒門伊勢屋のわさびなす",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "サーモン＋たまご",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "えび＋サーモン",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "えび＋たまご",
+        "category": "nigiri",
+        "price": 150
+      },
+      {
+        "name": "オニオンサーモン",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "生えび",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "炙り赤えび塩レモン",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "えび チーズマヨ炙り",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "えび バジルマヨチーズ炙り",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "えびアボカド",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "天然アイスランド貝",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "煮あなご",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "合鴨チーズマヨ炙り",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "グリルチキン",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "なすの揚げびたしにぎり",
+        "category": "nigiri",
+        "price": 170
+      },
+      {
+        "name": "厳選まぐろ赤身",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "炙りサーモンバター醤油",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "炙り赤えびバター醤油",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "炙りえびバター醤油",
+        "category": "nigiri",
+        "price": 180
+      },
+      {
+        "name": "サーモンのサラダ寿司",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "赤貝",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "グリルチキンチーズマヨ サラダ寿司",
+        "category": "nigiri",
+        "price": 190
+      },
+      {
+        "name": "〆さば",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "〆さば(ごま・ネギ)",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "甘えび",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "コウイカ",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "グリルチキンチーズマヨ炙り",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "こだわりハンバーグにぎり",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "こだわりチーズハンバーグにぎり",
+        "category": "nigiri",
+        "price": 200
+      },
+      {
+        "name": "特ネタ中とろ",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "マーラー風かつおたたき揚げネギ添え",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "生サーモン",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "焼とろサーモン",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "おろし焼とろサーモン",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "マーラー風サーモン揚げネギ添え",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "活〆寒ぶり",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "天然いわし",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "天然いわし（ネギ・生姜）",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "えんがわ",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "大えび",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "マーラー風赤えび揚げネギ添え",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "マーラー風えび揚げネギ添え",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "たこ",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "うなぎの蒲焼き",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "上穴子",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "数の子",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "生ハム バジルモッツァレラ",
+        "category": "nigiri",
+        "price": 210
+      },
+      {
+        "name": "サーモンアボカド",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "サーモン チーズマヨ炙り",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "サーモン バジルモッツァレラ",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "サーモン バジルマヨチーズ炙り",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "塩炙り活〆寒ぶり 1貫",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "活〆真鯛",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "上えび天にぎり",
+        "category": "nigiri",
+        "price": 230
+      },
+      {
+        "name": "柚子かつお醤油 漬け生サーモン",
+        "category": "nigiri",
+        "price": 240
+      },
+      {
+        "name": "柚子かつお醤油 漬け活〆真鯛",
+        "category": "nigiri",
+        "price": 260
+      },
+      {
+        "name": "炙りまるごと帆立バター醤油",
+        "category": "nigiri",
+        "price": 310
+      },
+      {
+        "name": "特ネタ大とろ",
+        "category": "nigiri",
+        "price": 390
+      },
+      {
+        "name": "特ネタ大とろ焦がし醤油",
+        "category": "nigiri",
+        "price": 390
+      },
+      {
+        "name": "国産ほたて貝柱",
+        "category": "nigiri",
+        "price": 390
+      },
+      {
+        "name": "じぶんでつくローセット",
+        "category": "nigiri",
+        "price": 630
+      },
+      {
+        "name": "ぷちローセット",
+        "category": "nigiri",
+        "price": 740
+      },
+      {
+        "name": "まぐろとろろ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "まぐろ納豆軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "まぐたく軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "アジアン風サーモン軍艦(シラチャーソース)",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "いかオクラめかぶ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "かにみそ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "たらマヨ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "数の子バラコ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "ミートボールマヨ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "ミートボール軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "ツナサラダ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "シーサラダ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "たまごサラダ軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "小粒納豆軍艦",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "小粒納豆巻(ネギ抜き)",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "きゅうり巻",
+        "category": "roll",
+        "price": 150
+      },
+      {
+        "name": "うずらフライ軍艦",
+        "category": "roll",
+        "price": 170
+      },
+      {
+        "name": "本ずわい蟹包み",
+        "category": "roll",
+        "price": 170
+      },
+      {
+        "name": "海老フライ アボカドロール",
+        "category": "roll",
+        "price": 180
+      },
+      {
+        "name": "まぐろユッケ軍艦 卵黄醤油がけ",
+        "category": "roll",
+        "price": 210
+      },
+      {
+        "name": "数の子松前漬け軍艦",
+        "category": "roll",
+        "price": 210
+      },
+      {
+        "name": "まぐたく巻",
+        "category": "roll",
+        "price": 210
+      },
+      {
+        "name": "うにいか軍艦",
+        "category": "roll",
+        "price": 210
+      },
+      {
+        "name": "真たら白子軍艦",
+        "category": "roll",
+        "price": 210
+      },
+      {
+        "name": "鉄火巻",
+        "category": "roll",
+        "price": 230,
+        "outsideLunchOnly": true
+      },
+      {
+        "name": "いくら軍艦",
+        "category": "roll",
+        "price": 290
+      },
+      {
+        "name": "上えび天うどん",
+        "category": "side",
+        "price": 460
+      },
+      {
+        "name": "かけうどん",
+        "category": "side",
+        "price": 280,
+        "weekdayOnly": true
+      },
+      {
+        "name": "あおさと海苔の味噌汁",
+        "category": "side",
+        "price": 280
+      },
+      {
+        "name": "あさりの味噌汁",
+        "category": "side",
+        "price": 300
+      },
+      {
+        "name": "九条ねぎと松山あげの味噌汁",
+        "category": "side",
+        "price": 310
+      },
+      {
+        "name": "えびレタスサラダ",
+        "category": "side",
+        "price": 350
+      },
+      {
+        "name": "枝豆",
+        "category": "side",
+        "price": 190
+      },
+      {
+        "name": "茶碗蒸し",
+        "category": "side",
+        "price": 320
+      },
+      {
+        "name": "あんかけ茶碗蒸し",
+        "category": "side",
+        "price": 330
+      },
+      {
+        "name": "かに身と柚子のせ あんかけ茶碗蒸し",
+        "category": "side",
+        "price": 340
+      },
+      {
+        "name": "モッツァレラチーズ天ぷら",
+        "category": "side",
+        "price": 350
+      },
+      {
+        "name": "かぼちゃの天ぷら",
+        "category": "side",
+        "price": 230
+      },
+      {
+        "name": "フライドポテト",
+        "category": "side",
+        "price": 240
+      },
+      {
+        "name": "どんぶりポテト",
+        "category": "side",
+        "price": 450
+      },
+      {
+        "name": "赤いかの唐揚げ",
+        "category": "side",
+        "price": 420
+      },
+      {
+        "name": "オニオンフライ",
+        "category": "side",
+        "price": 310
+      },
+      {
+        "name": "オニオンフライ＆ポテト",
+        "category": "side",
+        "price": 380
+      },
+      {
+        "name": "冬の山海の幸 天ぷら盛り(上えび天)",
+        "category": "side",
+        "price": 550
+      },
+      {
+        "name": "まるごと海老の柚子こしょう天ぷら",
+        "category": "side",
+        "price": 450
+      },
+      {
+        "name": "生ビール ジョッキ",
+        "category": "alcohol",
+        "price": 670
+      },
+      {
+        "name": "生ビール グラス",
+        "category": "alcohol",
+        "price": 500
+      },
+      {
+        "name": "生貯蔵酒",
+        "category": "alcohol",
+        "price": 590
+      },
+      {
+        "name": "翠（SUI）",
+        "category": "alcohol",
+        "price": 460
+      },
+      {
+        "name": "レモンサワー",
+        "category": "alcohol",
+        "price": 460
+      },
+      {
+        "name": "角ハイボール",
+        "category": "alcohol",
+        "price": 460
+      },
+      {
+        "name": "オールフリー",
+        "category": "soft",
+        "price": 510
+      },
+      {
+        "name": "ペプシコーラ",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "ポップメロンソーダ",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "さわやか白ぶどう",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "さわやか白ぶどうソーダ",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "ホワイトウォーター",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "ホワイトソーダ",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "ウーロン茶",
+        "category": "soft",
+        "price": 260
+      },
+      {
+        "name": "ブラジル産豆 アイスコーヒー",
+        "category": "soft",
+        "price": 250
+      },
+      {
+        "name": "ブラジル産豆 ホットコーヒー",
+        "category": "soft",
+        "price": 250
+      },
+      {
+        "name": "ブラジル産豆 アイスカフェラテ",
+        "category": "soft",
+        "price": 280
+      },
+      {
+        "name": "ブラジル産豆 ホットカフェラテ",
+        "category": "soft",
+        "price": 280
+      },
+      {
+        "name": "まぜまぜ！バニラッぺ",
+        "category": "soft",
+        "price": 310
+      },
+      {
+        "name": "ポンジュース",
+        "category": "soft",
+        "price": 240
+      },
+      {
+        "name": "アップルジュース",
+        "category": "soft",
+        "price": 190
+      },
+      {
+        "name": "オレンジジュース",
+        "category": "soft",
+        "price": 190
+      },
+      {
+        "name": "ストロベリーバニラパフェ",
+        "category": "dessert",
+        "price": 390
+      },
+      {
+        "name": "こだわりのシルキーミルクレープ",
+        "category": "dessert",
+        "price": 290
+      },
+      {
+        "name": "ショコラケーキリッチ",
+        "category": "dessert",
+        "price": 340
+      },
+      {
+        "name": "カタラーナアイスブリュレ",
+        "category": "dessert",
+        "price": 330
+      },
+      {
+        "name": "クラシックプリン",
+        "category": "dessert",
+        "price": 290
+      },
+      {
+        "name": "わらび餅と大学芋のどっちも盛り",
+        "category": "dessert",
+        "price": 290
+      },
+      {
+        "name": "大学いも",
+        "category": "dessert",
+        "price": 190
+      },
+      {
+        "name": "京都峯嵐堂のわらびもち",
+        "category": "dessert",
+        "price": 210
+      },
+      {
+        "name": "フローズンマンゴー",
+        "category": "dessert",
+        "price": 210
+      },
+      {
+        "name": "北海道バニラアイス（カップ）",
+        "category": "dessert",
+        "price": 190
+      },
+      {
+        "name": "懐かしのメロンシャーベット",
+        "category": "dessert",
+        "price": 190
+      },
+      {
+        "name": "すし10種盛り",
+        "category": "nigiri",
+        "price": 810,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけラーメン",
+        "category": "nigiri",
+        "price": 910,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけうどん",
+        "category": "nigiri",
+        "price": 910,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋味噌汁",
+        "category": "nigiri",
+        "price": 910,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 910,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけラーメン＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 1010,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋かけうどん＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 1010,
+        "lunchOnly": true
+      },
+      {
+        "name": "すし10種盛り＋味噌汁＋茶碗蒸し",
+        "category": "nigiri",
+        "price": 1010,
+        "lunchOnly": true
+      },
+      {
+        "name": "サーモンとアボカドのポキ丼",
+        "category": "side",
+        "price": 760,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけラーメン",
+        "category": "side",
+        "price": 860,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけうどん",
+        "category": "side",
+        "price": 860,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋味噌汁",
+        "category": "side",
+        "price": 860,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋茶碗蒸し",
+        "category": "side",
+        "price": 860,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけラーメン＋茶碗蒸し",
+        "category": "side",
+        "price": 960,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋かけうどん＋茶碗蒸し",
+        "category": "side",
+        "price": 960,
+        "lunchOnly": true
+      },
+      {
+        "name": "ポキ丼＋味噌汁＋茶碗蒸し",
+        "category": "side",
+        "price": 960,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼",
+        "category": "side",
+        "price": 700,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけラーメン",
+        "category": "side",
+        "price": 800,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけうどん",
+        "category": "side",
+        "price": 800,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋味噌汁",
+        "category": "side",
+        "price": 800,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋茶碗蒸し",
+        "category": "side",
+        "price": 800,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけラーメン＋茶碗蒸し",
+        "category": "side",
+        "price": 900,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋かけうどん＋茶碗蒸し",
+        "category": "side",
+        "price": 900,
+        "lunchOnly": true
+      },
+      {
+        "name": "まぐろカツ丼＋味噌汁＋茶碗蒸し",
+        "category": "side",
+        "price": 900,
+        "lunchOnly": true
+      }
+    ]
+  }
+]
