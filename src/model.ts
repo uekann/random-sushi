@@ -43,6 +43,7 @@ export interface Member {
 export interface DrawnItem {
   id: string;
   memberId: string;
+  drinkBoost?: boolean;
   itemId?: string;
   name: string;
   price: number;

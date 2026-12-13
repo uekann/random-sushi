@@ -19,6 +19,9 @@ export function available(item: MenuItem, time: ReturnType<typeof diningTime>) {
     (!item.outsideLunchOnly || !time.lunch)
   );
 }
+const ticketsPerUnit = 2;
+const boostedDrinkTickets = 5 * ticketsPerUnit;
+
 export function weightedMenu(
   items: MenuItem[],
   weights: Record<Category, number>,
@@ -27,9 +30,25 @@ export function weightedMenu(
   const time = diningTime(now);
   return items
     .filter((item) => available(item, time) && weights[item.category] > 0)
-    .map((item) => ({ item, tickets: 2 * weights[item.category] }));
+    .map((item) => ({
+      item,
+      tickets: ticketsPerUnit * weights[item.category],
+    }));
 }
-function randomBelow(max: number) {
+export function canBoostDrinks(pool: ReturnType<typeof weightedMenu>) {
+  return pool.some(
+    ({ item, tickets }) =>
+      item.category === "soft" && tickets < boostedDrinkTickets,
+  );
+}
+export function boostDrinks(pool: ReturnType<typeof weightedMenu>) {
+  return pool.map((entry) =>
+    entry.item.category === "soft"
+      ? { ...entry, tickets: boostedDrinkTickets }
+      : entry,
+  );
+}
+export function randomBelow(max: number) {
   const limit = 0x100000000 - (0x100000000 % max);
   const sample = new Uint32Array(1);
   do {

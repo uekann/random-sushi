@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { available, diningTime, pick, weightedMenu } from "../src/rules.ts";
+import {
+  available,
+  boostDrinks,
+  canBoostDrinks,
+  diningTime,
+  pick,
+  weightedMenu,
+} from "../src/rules.ts";
 import { defaultWeights, type MenuItem } from "../src/model.ts";
 import catalog from "../catalog/stores.json" with { type: "json" };
 
@@ -35,6 +42,25 @@ test("category multipliers apply per item and allow explicit alcohol opt-in", ()
     Array.from({ length: 11 }, (_, n) => pick(pool, () => n).id),
     ["1", "1", "1", "1", "2", "2", "2", "2", "3", "3", "4"],
   );
+});
+test("drink boost sets each soft drink to 5x without changing the shared pool or alcohol", () => {
+  const drink: MenuItem = { ...base, id: "5", category: "soft" };
+  const menu = [...items, drink, { ...drink, id: "6" }];
+  const weights = { ...defaultWeights, alcohol: 0.5, soft: 2 };
+  const pool = weightedMenu(menu, weights, lunch);
+  assert.ok(canBoostDrinks(pool));
+  assert.deepEqual(
+    boostDrinks(pool).map((e) => e.tickets),
+    [2, 2, 2, 1, 10, 10],
+  );
+  assert.deepEqual(pool.map((e) => e.tickets), [2, 2, 2, 1, 4, 4]);
+  for (const soft of [0, 5]) {
+    const unchanged = weightedMenu(menu, { ...weights, soft }, lunch);
+    assert.equal(canBoostDrinks(unchanged), false);
+    assert.deepEqual(boostDrinks(unchanged), unchanged);
+  }
+  const soldOut = weightedMenu([base, { ...drink, enabled: false }], weights, lunch);
+  assert.equal(canBoostDrinks(soldOut), false);
 });
 test("lunch and standard price never overlap, including Japanese holidays and the 15:00 cutoff", () => {
   const lunchItem = { ...base, lunchOnly: true };

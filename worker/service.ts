@@ -11,7 +11,13 @@ import type {
   Session,
   Store,
 } from "../src/model";
-import { pick, weightedMenu } from "../src/rules";
+import {
+  boostDrinks,
+  canBoostDrinks,
+  pick,
+  randomBelow,
+  weightedMenu,
+} from "../src/rules";
 
 export interface Bindings {
   DB: D1Database;
@@ -127,11 +133,15 @@ function addMember(state: State, subject: string, name: string) {
 function assign(
   memberId: string,
   pool: ReturnType<typeof weightedMenu>,
+  drinkBoost: boolean,
 ): DrawnItem {
-  const { id: itemId, name, price, category } = pick(pool);
+  const { id: itemId, name, price, category } = pick(
+    drinkBoost ? boostDrinks(pool) : pool,
+  );
   return {
     id: uuid(),
     memberId,
+    drinkBoost,
     itemId,
     name,
     price,
@@ -180,9 +190,12 @@ function draw(state: State, member: Member, data: Input) {
     "抽選できる商品がありません。倍率とメニュー設定を確認してください。",
     422,
   );
+  const boostedId = canBoostDrinks(pool)
+    ? ids[randomBelow(ids.length)]
+    : undefined;
   const assignments: Assignment[] = memberIds.map((memberId) =>
     targets.has(memberId)
-      ? assign(memberId, pool)
+      ? assign(memberId, pool, memberId === boostedId)
       : { id: uuid(), memberId, skipped: true, cancelled: true, price: 0 },
   );
   state.rounds.push({
@@ -217,7 +230,8 @@ function changeResult(
       entry.cancelled = true;
       return true;
     }
-    const pool = weightedMenu(state.items, state.weights, new Date()).filter(
+    const menu = weightedMenu(state.items, state.weights, new Date());
+    const pool = menu.filter(
       ({ item }) =>
         entry.itemId ? item.id !== entry.itemId : item.name !== entry.name,
     );
@@ -226,8 +240,15 @@ function changeResult(
       "ほかに抽選できる商品がありません。現在の結果を維持します。",
       422,
     );
+    // The host may temporarily disable drinks between redraws.
+    const original =
+      round.replaced?.find((a) => a.memberId === entry.memberId) ?? entry;
     (round.replaced ??= []).push({ ...entry, cancelled: true });
-    round.assignments[index] = assign(entry.memberId, pool);
+    round.assignments[index] = assign(
+      entry.memberId,
+      pool,
+      !!original.drinkBoost && canBoostDrinks(menu),
+    );
     return true;
   }
   throw new Problem(404, "この結果が見つかりません。");

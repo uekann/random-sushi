@@ -65,7 +65,14 @@ test("two mobile browsers share rounds, single-person draws, receipts and cancel
       (a) => a.memberId === me,
     )!;
     expect(single.memberId).toBe(me);
+    expect(single).toMatchObject({ drinkBoost: true });
+    await expect(
+      friend.getByText("ソフトドリンク5倍", { exact: true }),
+    ).toBeVisible();
     await friend.getByRole("button", { name: "履歴・合計" }).click();
+    await expect(friend.locator(".rows li").first()).toContainText(
+      "ソフトドリンク5倍",
+    );
     let mineTotal = friend.getByRole("button", { name: /はな（あなた）/ });
     await expect(mineTotal).toContainText(yen(mine.price + single.price));
     await friend.locator(".rows li").first().getByRole("button").click();
@@ -249,6 +256,7 @@ test("Worker and D1 preserve each round under concurrency and validate menu and 
     expect(same.map((r) => r.status())).toEqual([200, 200]);
     expect((await doDraw(randomUUID())).status()).toBe(409);
     const round = ((await same[0].json()) as Session).rounds[0];
+    expect((await same[1].json()).rounds[0]).toEqual(round);
     expect(round.assignments).toHaveLength(2);
     const other = round.assignments.find((a) => a.memberId !== joined.me)!;
     expect(
@@ -309,6 +317,31 @@ test("Worker and D1 preserve each round under concurrency and validate menu and 
   }
 });
 
+test("redraws respect disabled drinks and retain the original boost when re-enabled", async ({
+  request,
+}) => {
+  const start = await post(request, "/api/sessions", {
+    name: "幹事",
+    storeId: "456",
+  });
+  const url = "/api/sessions/" + (await start.json()).id;
+  const draw = await post(request, url + "/draw", {
+    requestId: randomUUID(),
+    roundCount: 0,
+  });
+  let entry = (await draw.json()).rounds[0].assignments[0];
+  expect(entry.drinkBoost).toBe(true);
+  for (const value of [0, 2]) {
+    await post(request, url + "/weight", { category: "soft", value });
+    const redraw = await post(request, url + "/redraw", {
+      assignmentId: entry.id,
+    });
+    entry = (await redraw.json()).rounds[0].assignments[0];
+    expect(entry.drinkBoost).toBe(value > 0);
+    if (!value) expect(entry.category).not.toBe("soft");
+  }
+});
+
 test("a named table draws a subset, replaces individual results and totals only active dishes", async ({
   page,
   playwright,
@@ -346,6 +379,16 @@ test("a named table draws a subset, replaces individual results and totals only 
     await expect(page.locator(".skipped-ticket")).toContainText("青");
     const before = await view();
     const original = before.rounds[0].assignments;
+    const boosted = original.filter((a) => !a.skipped && a.drinkBoost);
+    expect(boosted).toHaveLength(1);
+    expect(before.weights.soft).toBe(1);
+    const badge = page
+      .locator(".result-ticket")
+      .filter({ hasText: "ソフトドリンク5倍" });
+    await expect(badge).toHaveCount(1);
+    await expect(badge).toContainText(
+      before.members.find((m) => m.id === boosted[0].memberId)!.name,
+    );
     for (const name of ["赤", "緑"]) {
       const id = before.members.find((m) => m.name === name)!.id;
       const entry = original.find((a) => a.memberId === id)!;
@@ -358,6 +401,7 @@ test("a named table draws a subset, replaces individual results and totals only 
       const replacement = now.assignments.find((a) => a.memberId === id)!;
       expect(replacement.id).not.toBe(entry.id);
       assert.ok(!entry.skipped && !replacement.skipped);
+      expect(replacement.drinkBoost).toBe(entry.drinkBoost);
       expect(replacement.name).not.toBe(entry.name);
       expect(now.replaced?.find((a) => a.id === entry.id)?.cancelled).toBe(
         true,

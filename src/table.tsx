@@ -27,7 +27,7 @@ import {
 } from "./model";
 import { CategoryIcon, Dialog, localDate } from "./ui";
 import { Settings } from "./settings";
-import { weightedMenu } from "./rules";
+import { canBoostDrinks, weightedMenu } from "./rules";
 
 export type Actions = (action: string, data: object) => Promise<boolean>;
 type TableProps = { s: Session; act: Actions; busy: boolean };
@@ -66,6 +66,9 @@ function TicketCard({
       </div>
       {!entry.cancelled && (
         <>
+          {entry.drinkBoost && (
+            <span className="drink-boost">ソフトドリンク5倍</span>
+          )}
           <strong>{entry.name}</strong>
           <div className="ticket-bottom">
             <span className="price">{yen(entry.price)}</span>
@@ -216,6 +219,7 @@ function HistoryTab({ s, act, busy }: TableProps) {
                 <strong>{a.skipped ? "（スキップ）" : a.name}</strong>
                 <small>
                   第{a.number}回 · {localDate(a.at)}
+                  {!a.skipped && a.drinkBoost && " · ソフトドリンク5倍"}
                   {a.replaced
                     ? " · 再抽選前"
                     : a.cancelled && !a.skipped
@@ -288,7 +292,8 @@ export function Table({ s, act, busy }: TableProps) {
       document.removeEventListener("visibilitychange", tick);
     };
   }, []);
-  const count = weightedMenu(s.items, s.weights, now).length;
+  const pool = weightedMenu(s.items, s.weights, now);
+  const count = pool.length;
   const last = s.rounds.at(-1);
   return (
     <div className="table-view">
@@ -375,6 +380,13 @@ export function Table({ s, act, busy }: TableProps) {
               </span>
               <b>{count} 品</b>
             </div>
+            {canBoostDrinks(pool) && selectedIds.length > 0 && (
+              <p className="subtle">
+                {selectedIds.length === 1
+                  ? "選んだ人のソフトドリンク倍率は5倍です。"
+                  : "毎回ランダムで1人だけ、ソフトドリンクの倍率が5倍になります。"}
+              </p>
+            )}
             <button
               className="primary full"
               disabled={busy || !count || !selectedIds.length}
