@@ -67,10 +67,18 @@ export async function importStore(
     throw new Error("公式メニューページの店舗番号を確認してください。");
   const source =
     "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=" + id;
-  const response = await fetch(source, {
-    redirect: "manual",
-    signal: AbortSignal.timeout(15000),
-  });
+  let response: Response;
+  try {
+    response = await fetch(source, {
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    throw new Error(
+      "公式メニューに接続できません。少し待ってもう一度お試しください。",
+    );
+  }
   if (!response.ok)
     throw new Error(
       "公式メニューを取得できません。店舗を確認してもう一度お試しください。",

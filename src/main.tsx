@@ -16,15 +16,25 @@ import {
 import "@fontsource-variable/noto-sans-jp";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "./style.css";
-import { type Lobby, type Session, type Invitation, type Store } from "./model";
+import {
+  tableName,
+  type Category,
+  type Lobby,
+  type Session,
+  type Invitation,
+  type Store,
+} from "./model";
 import { Brand, getData, localDate, message } from "./ui";
 import { Table } from "./table";
-import { StorePicker } from "./store-picker";
+import { CategoryFields, StorePicker } from "./store-picker";
 
 function Home({ lobby }: { lobby: Lobby }) {
-  const [storeOptions, setStoreOptions] = useState(lobby.stores);
   const [importing, setImporting] = useState(false);
-  const [selectedStore, setSelectedStore] = useState<Store>();
+  const [selectedStore, setSelectedStore] =
+    useState<Pick<Store, "id" | "name">>();
+  const [sessionName, setSessionName] = useState("");
+  const [unclassified, setUnclassified] = useState<string[]>([]);
+  const [choices, setChoices] = useState<Record<string, Category>>({});
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -34,10 +44,20 @@ function Home({ lobby }: { lobby: Lobby }) {
     setBusy(true);
     setError("");
     try {
-      const result = await getData<Session>("/api/sessions", {
-        name,
-        storeId: selectedStore.id,
-      });
+      const result = await getData<Session | { needsCategories: string[] }>(
+        "/api/sessions",
+        {
+          name,
+          sessionName: sessionName.trim(),
+          storeId: selectedStore.id,
+          categories: choices,
+        },
+      );
+      if ("needsCategories" in result) {
+        setUnclassified(result.needsCategories);
+        setBusy(false);
+        return;
+      }
       location.assign("/s/" + result.id);
     } catch (err) {
       setError(message(err));
@@ -61,8 +81,9 @@ function Home({ lobby }: { lobby: Lobby }) {
                   <a href={"/s/" + r.id}>
                     <Ticket />
                     <span>
-                      <strong>{r.store}</strong>
+                      <strong>{r.sessionName || r.store + "の卓"}</strong>
                       <small>
+                        {r.sessionName && r.store + " · "}
                         {r.memberName} · {localDate(r.createdAt)} 開始
                       </small>
                     </span>
@@ -99,6 +120,7 @@ function Home({ lobby }: { lobby: Lobby }) {
                 type="button"
                 className="store-trigger"
                 aria-haspopup="dialog"
+                disabled={busy}
                 aria-expanded={importing}
                 aria-label={
                   selectedStore
@@ -115,6 +137,20 @@ function Home({ lobby }: { lobby: Lobby }) {
               </button>
             </div>
             <label>
+              セッション名（任意）
+              <input
+                value={sessionName}
+                onChange={(e) => setSessionName(e.target.value)}
+                placeholder={
+                  selectedStore
+                    ? selectedStore.name + "の卓"
+                    : "例：日曜の寿司会"
+                }
+                maxLength={60}
+                disabled={busy}
+              />
+            </label>
+            <label>
               あなたの表示名
               <div className="field-icon">
                 <UserRound size={18} />
@@ -124,10 +160,23 @@ function Home({ lobby }: { lobby: Lobby }) {
                   placeholder="例：たろう"
                   maxLength={24}
                   required
+                  disabled={busy}
                   autoComplete="nickname"
                 />
               </div>
             </label>
+            {unclassified.length > 0 && (
+              <>
+                <p>
+                  新しい商品のカテゴリを選んでから、セッションを開始してください。
+                </p>
+                <CategoryFields
+                  names={unclassified}
+                  choices={choices}
+                  onChange={setChoices}
+                />
+              </>
+            )}
             {error && (
               <p role="alert" className="error">
                 {error}
@@ -135,20 +184,19 @@ function Home({ lobby }: { lobby: Lobby }) {
             )}
             <button className="primary" disabled={busy || !selectedStore}>
               <Dices size={20} />
-              {busy ? "準備中…" : "この店舗でセッションを開始"}
+              {busy ? "店舗メニューを取得中…" : "この店舗でセッションを開始"}
             </button>
           </form>
         </section>
       </div>
       {importing && (
         <StorePicker
-          saved={storeOptions}
+          saved={lobby.stores}
           onClose={() => setImporting(false)}
           onStore={(store) => {
-            setStoreOptions((old) => [
-              ...old.filter((s) => s.id !== store.id),
-              store,
-            ]);
+            setUnclassified([]);
+            setChoices({});
+            setError("");
             setSelectedStore(store);
             setImporting(false);
           }}
@@ -174,7 +222,7 @@ function Join({
           <MapPin size={15} />
           スシロー {invite.store.name}
         </div>
-        <h1>この卓に参加</h1>
+        <h1>{tableName(invite)}に参加</h1>
         <p>
           <Users size={17} />
           現在 {invite.memberCount} 人が参加中

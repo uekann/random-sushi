@@ -14,53 +14,92 @@ import {
   Ticket,
   Trash2,
   Users,
-  ChevronDown,
+  RotateCw,
+  SkipForward,
 } from "lucide-react";
-import { categories, yen, type Member, type Session } from "./model";
+import {
+  categories,
+  tableName,
+  yen,
+  type Member,
+  type Assignment,
+  type Session,
+} from "./model";
 import { CategoryIcon, Dialog, localDate } from "./ui";
 import { Settings } from "./settings";
 import { weightedMenu } from "./rules";
 
 export type Actions = (action: string, data: object) => Promise<boolean>;
 type TableProps = { s: Session; act: Actions; busy: boolean };
-function TicketCard({ s, member, busy, act }: TableProps & { member: Member }) {
-  const last = s.rounds
-    .at(-1)
-    ?.assignments.find((a) => a.memberId === member.id);
-  if (!last || last.cancelled) return null;
-  const mine = s.me === member.id;
+function TicketCard({
+  member,
+  entry,
+  mine,
+  editable,
+  busy,
+  act,
+}: {
+  member: Member;
+  entry: Assignment;
+  mine: boolean;
+  editable: boolean;
+  busy: boolean;
+  act: Actions;
+}) {
   return (
-    <article className="result-ticket">
+    <article
+      className={"result-ticket" + (entry.cancelled ? " skipped-ticket" : "")}
+    >
       <div className="ticket-top">
         <span>
           {member.name}
           {mine && <small>あなた</small>}
         </span>
-        <span className="ticket-category">
-          <CategoryIcon category={last.category} size={16} />
-          {categories[last.category]}
-        </span>
-      </div>
-      <strong>{last.name}</strong>
-      <div className="ticket-bottom">
-        <span className="price">{yen(last.price)}</span>
-        {mine && (
-          <button
-            type="button"
-            className="smallbtn"
-            aria-label={last.name + "の結果を削除"}
-            disabled={busy}
-            onClick={() => void act("cancel", { assignmentId: last.id })}
-          >
-            <Trash2 size={16} />
-            削除
-          </button>
+        {entry.cancelled ? (
+          <b>（スキップ）</b>
+        ) : (
+          <span className="ticket-category">
+            <CategoryIcon category={entry.category} size={16} />
+            {categories[entry.category]}
+          </span>
         )}
       </div>
+      {!entry.cancelled && (
+        <>
+          <strong>{entry.name}</strong>
+          <div className="ticket-bottom">
+            <span className="price">{yen(entry.price)}</span>
+            {editable && (
+              <div className="ticket-actions">
+                <button
+                  type="button"
+                  className="smallbtn"
+                  disabled={busy}
+                  aria-label={member.name + "の結果を削除して再抽選"}
+                  onClick={() => void act("redraw", { assignmentId: entry.id })}
+                >
+                  <RotateCw size={16} />
+                  削除して再抽選
+                </button>
+                <button
+                  type="button"
+                  className="smallbtn"
+                  disabled={busy}
+                  aria-label={member.name + "の結果を削除"}
+                  onClick={() => void act("cancel", { assignmentId: entry.id })}
+                >
+                  <Trash2 size={16} />
+                  削除
+                </button>
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </article>
   );
 }
-function Invite({ onClose }: { onClose: () => void }) {
+function Invite({ name, onClose }: { name: string; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const url = location.origin + location.pathname;
@@ -74,7 +113,7 @@ function Invite({ onClose }: { onClose: () => void }) {
   }
   return (
     <Dialog title="卓に招待" onClose={onClose}>
-      <p>友だちにこのQRコードかリンクを共有してください。</p>
+      <p>「{name}」のQRコードかリンクを友だちに共有してください。</p>
       <div className="qr">
         <QRCodeSVG
           value={url}
@@ -108,7 +147,26 @@ function HistoryTab({ s, act, busy }: TableProps) {
     null,
   );
   const history = s.rounds.flatMap((round, i) =>
-    round.assignments.map((a) => ({ ...a, number: i + 1, at: round.at })),
+    [...(round.replaced ?? []), ...round.assignments].map((a, index) => ({
+      ...a,
+      number: i + 1,
+      at: round.at,
+      replaced: index < (round.replaced?.length ?? 0),
+      editable:
+        s.me === a.memberId || s.me === s.hostId || s.me === round.drawnBy,
+    })),
+  );
+  const totals = new Map<string, number>();
+  for (const entry of history) {
+    if (!entry.cancelled)
+      totals.set(
+        entry.memberId,
+        (totals.get(entry.memberId) ?? 0) + entry.price,
+      );
+  }
+  const grandTotal = [...totals.values()].reduce(
+    (sum, value) => sum + value,
+    0,
   );
   const entries = history.filter((a) => a.memberId === selected).reverse();
   return (
@@ -118,6 +176,10 @@ function HistoryTab({ s, act, busy }: TableProps) {
           <ReceiptText />
         </span>
         <h2>参加者の履歴・合計</h2>
+      </div>
+      <div className="grand-total">
+        <span>全員の合計（税込）</span>
+        <strong>{yen(grandTotal)}</strong>
       </div>
       <div className="members-list">
         {s.members.map((m) => (
@@ -131,13 +193,7 @@ function HistoryTab({ s, act, busy }: TableProps) {
               {m.name}
               {m.id === s.me ? "（あなた）" : ""}
             </span>
-            <b>
-              {yen(
-                history
-                  .filter((a) => a.memberId === m.id && !a.cancelled)
-                  .reduce((n, a) => n + a.price, 0),
-              )}
-            </b>
+            <b>{yen(totals.get(m.id) ?? 0)}</b>
           </button>
         ))}
       </div>
@@ -145,19 +201,30 @@ function HistoryTab({ s, act, busy }: TableProps) {
       {entries.length ? (
         <ul className="rows">
           {entries.map((a) => (
-            <li key={a.id} className={a.cancelled ? "cancelled" : ""}>
-              <span className={"cat-icon " + a.category}>
-                <CategoryIcon category={a.category} />
+            <li
+              key={a.id}
+              className={a.cancelled && !a.skipped ? "cancelled" : ""}
+            >
+              <span className={"cat-icon " + (a.skipped ? "" : a.category)}>
+                {a.skipped ? (
+                  <SkipForward size={18} />
+                ) : (
+                  <CategoryIcon category={a.category} />
+                )}
               </span>
               <span className="grow">
-                <strong>{a.name}</strong>
+                <strong>{a.skipped ? "（スキップ）" : a.name}</strong>
                 <small>
                   第{a.number}回 · {localDate(a.at)}
-                  {a.cancelled ? " · 取消済み" : ""}
+                  {a.replaced
+                    ? " · 再抽選前"
+                    : a.cancelled && !a.skipped
+                      ? " · 削除（スキップ）"
+                      : ""}
                 </small>
               </span>
-              <b>{yen(a.price)}</b>
-              {selected === s.me && !a.cancelled && (
+              <b>{yen(a.cancelled ? 0 : a.price)}</b>
+              {a.editable && !a.cancelled && (
                 <button
                   className="iconbtn"
                   aria-label={a.name + "を取り消す"}
@@ -178,7 +245,7 @@ function HistoryTab({ s, act, busy }: TableProps) {
           title="この1品を取り消しますか？"
           onClose={() => setCancel(null)}
         >
-          <p>「{cancel.name}」をあなたの合計から差し引きます。</p>
+          <p>「{cancel.name}」を削除し、この回はスキップにします。</p>
           <div className="actions">
             <button className="secondary" onClick={() => setCancel(null)}>
               戻る
@@ -202,7 +269,15 @@ function HistoryTab({ s, act, busy }: TableProps) {
 export function Table({ s, act, busy }: TableProps) {
   const [tab, setTab] = useState("draw");
   const [invite, setInvite] = useState(false);
-  const [target, setTarget] = useState("all");
+  const [selection, setSelection] = useState<string[] | null>(null);
+  const allIds = s.members.map((m) => m.id);
+  const selectedIds = selection ?? allIds;
+  function toggleMember(id: string) {
+    const next = selectedIds.includes(id)
+      ? selectedIds.filter((m) => m !== id)
+      : [...selectedIds, id];
+    setSelection(next.length === allIds.length ? null : next);
+  }
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -225,9 +300,9 @@ export function Table({ s, act, busy }: TableProps) {
         <div>
           <div className="eyebrow">
             <MapPin size={14} />
-            スシロー
+            スシロー {s.sessionName && s.store.name}
           </div>
-          <h1>{s.store.name}の卓</h1>
+          <h1>{tableName(s)}</h1>
           <div className="metadata">
             <span>
               <Users size={15} />
@@ -267,24 +342,32 @@ export function Table({ s, act, busy }: TableProps) {
               </span>
               <h2>メニューを引く</h2>
             </div>
-            <label>
-              抽選する人
-              <div className="field-icon">
-                <Users size={18} />
-                <select
-                  value={target}
-                  onChange={(e) => setTarget(e.target.value)}
-                >
-                  <option value="all">全員分（{s.members.length}人）</option>
-                  {s.members.map((m) => (
-                    <option value={m.id} key={m.id}>
-                      {m.name}さんだけ
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="chevron" size={16} />
+            <fieldset className="draw-members">
+              <legend>抽選する人</legend>
+              <div className="members-list">
+                {s.members.map((m) => (
+                  <label key={m.id} className="draw-member">
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.includes(m.id)}
+                      onChange={() => toggleMember(m.id)}
+                      disabled={busy}
+                    />
+                    {m.name}
+                  </label>
+                ))}
               </div>
-            </label>
+              {selection !== null && (
+                <button
+                  className="smallbtn"
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setSelection(null)}
+                >
+                  全員を選択
+                </button>
+              )}
+            </fieldset>
             <div className="draw-summary">
               <span>
                 <ListFilter size={16} />
@@ -294,17 +377,19 @@ export function Table({ s, act, busy }: TableProps) {
             </div>
             <button
               className="primary full"
-              disabled={busy || !count}
+              disabled={busy || !count || !selectedIds.length}
               onClick={() =>
                 void act("draw", {
-                  target,
+                  memberIds: selection ?? undefined,
                   requestId: crypto.randomUUID(),
                   roundCount: s.rounds.length,
                 })
               }
             >
               <Dices size={20} />
-              {target === "all" ? "全員分を回す" : "1人分を回す"}
+              {selection === null
+                ? "全員分を回す"
+                : selectedIds.length + "人分を回す"}
             </button>
             {!count && (
               <p className="error">
@@ -324,21 +409,21 @@ export function Table({ s, act, busy }: TableProps) {
             </div>
             {last ? (
               <div className="results" aria-live="polite">
-                {last.assignments.every((a) => a.cancelled) ? (
-                  <p className="quiet">
-                    この回の結果はすべて取り消されました。
-                  </p>
-                ) : (
-                  s.members.map((m) => (
-                    <TicketCard
-                      key={m.id}
-                      s={s}
-                      member={m}
-                      act={act}
-                      busy={busy}
-                    />
-                  ))
-                )}
+                {last.assignments.map((entry) => (
+                  <TicketCard
+                    key={entry.memberId}
+                    entry={entry}
+                    member={s.members.find((m) => m.id === entry.memberId)!}
+                    mine={s.me === entry.memberId}
+                    editable={
+                      s.me === entry.memberId ||
+                      s.me === last.drawnBy ||
+                      s.me === s.hostId
+                    }
+                    act={act}
+                    busy={busy}
+                  />
+                ))}
               </div>
             ) : (
               <div className="empty">
@@ -354,7 +439,9 @@ export function Table({ s, act, busy }: TableProps) {
       )}
       {tab === "history" && <HistoryTab s={s} act={act} busy={busy} />}
       {tab === "settings" && <Settings s={s} act={act} busy={busy} now={now} />}
-      {invite && <Invite onClose={() => setInvite(false)} />}
+      {invite && (
+        <Invite name={tableName(s)} onClose={() => setInvite(false)} />
+      )}
     </div>
   );
 }

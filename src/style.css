@@ -499,6 +499,13 @@ footer.wrap:before {
   padding: 25px 0 24px;
   gap: 10px;
 }
+.recent-list strong,
+.join h1,
+dialog p,
+.ticket-top,
+.table-head h1 {
+  overflow-wrap: anywhere;
+}
 .table-head h1 {
   font-size: clamp(1.65rem, 5vw, 2.45rem);
   letter-spacing: -0.06em;
@@ -570,6 +577,43 @@ footer.wrap:before {
 .draw-panel .error {
   margin-top: 12px;
 }
+.draw-members {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.draw-members legend {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.draw-member {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.draw-member:has(input:checked) {
+  background: #ffebdd;
+  border-color: #c97757;
+}
+.draw-member input {
+  accent-color: var(--red);
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  margin: 0;
+}
+.draw-members > button {
+  margin-top: 8px;
+}
 .results {
   flex-direction: column;
   align-items: stretch;
@@ -589,6 +633,10 @@ footer.wrap:before {
   margin-top: 8px;
   overflow-wrap: anywhere;
 }
+.skipped-ticket {
+  background: #f6f5f0;
+  border-color: var(--line);
+}
 .ticket-top {
   justify-content: space-between;
   font-size: 0.8rem;
@@ -607,9 +655,30 @@ footer.wrap:before {
 }
 .ticket-bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 4px;
+}
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: auto;
+  gap: 6px;
+}
+.grand-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f6f5f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.grand-total strong {
+  font-size: 1.35rem;
 }
 .ticket-bottom .smallbtn {
   min-height: 44px;

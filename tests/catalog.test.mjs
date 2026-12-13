@@ -17,6 +17,8 @@ test("an additional store is imported, classified, saved in D1 and used when sta
     group(card("1", "テストにぎり")) +
     group(card("2", "テストの日本酒")) +
     group(card("3", "持ち帰りセット"));
+  let upstream = html;
+  let fetches = 0;
   const { outputFiles } = await build({
     entryPoints: ["worker/local.ts"],
     bundle: true,
@@ -36,7 +38,9 @@ test("an additional store is imported, classified, saved in D1 and used when sta
           req.url,
           "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=123",
         );
-        return new Response(html, {
+        fetches++;
+        if (!upstream) return new Response(null, { status: 503 });
+        return new Response(upstream, {
           headers: { "Content-Type": "text/html; charset=utf-8" },
         });
       },
@@ -65,6 +69,7 @@ test("an additional store is imported, classified, saved in D1 and used when sta
   });
   assert.equal(result.status, 200);
   assert.equal((await result.json()).count, 2);
+  upstream = html.replaceAll("230円", "340円");
   const start = await post("/api/sessions", { name: "幹事", storeId: "123" });
   assert.equal(start.status, 201);
   const session = await start.json();
@@ -74,4 +79,28 @@ test("an additional store is imported, classified, saved in D1 and used when sta
     ["nigiri", "alcohol"],
   );
   assert.equal(session.weights.alcohol, 0);
+  assert.equal(session.items[0].price, 340);
+  upstream = html.replaceAll("テストにぎり", "今日のにぎり");
+  const next = await (
+    await post("/api/sessions", { name: "翌日の幹事", storeId: "123" })
+  ).json();
+  assert.deepEqual(
+    next.items.map((i) => i.name),
+    ["今日のにぎり", "テストの日本酒"],
+  );
+  assert.equal(next.items[0].price, 230);
+  upstream = "";
+  assert.equal(
+    (await post("/api/sessions", { name: "取得失敗", storeId: "123" })).status,
+    422,
+  );
+  assert.equal(fetches, 5);
+  const rows = await db.prepare("SELECT state FROM sessions").all();
+  assert.equal(rows.results.length, 2);
+  assert.equal(
+    JSON.parse(
+      rows.results.find((r) => JSON.parse(r.state).id === session.id).state,
+    ).items[0].price,
+    340,
+  );
 });

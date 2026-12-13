@@ -39,6 +39,36 @@ function distanceKm(from: Coordinates, to: Branch) {
   return 12742 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
+export function CategoryFields({
+  names,
+  choices,
+  onChange,
+}: {
+  names: string[];
+  choices: Record<string, Category>;
+  onChange: (choices: Record<string, Category>) => void;
+}) {
+  return names.map((name) => (
+    <label key={name}>
+      {name}
+      <select
+        required
+        value={choices[name] ?? ""}
+        onChange={(e) =>
+          onChange({ ...choices, [name]: e.target.value as Category })
+        }
+      >
+        <option value="">選択してください</option>
+        {categoryIds.map((c) => (
+          <option key={c} value={c}>
+            {categories[c]}
+          </option>
+        ))}
+      </select>
+    </label>
+  ));
+}
+
 export function StorePicker({
   saved,
   onClose,
@@ -46,7 +76,7 @@ export function StorePicker({
 }: {
   saved: Store[];
   onClose: () => void;
-  onStore: (s: Store) => void;
+  onStore: (s: Pick<Store, "id" | "name">) => void;
 }) {
   const [directory, setDirectory] = useState<Branch[]>();
   const [directoryError, setDirectoryError] = useState(false);
@@ -170,25 +200,11 @@ export function StorePicker({
             <strong>{pending.name}</strong>{" "}
             の新しい商品のカテゴリを選んでください。
           </p>
-          {unclassified.map((name) => (
-            <label key={name}>
-              {name}
-              <select
-                required
-                value={choices[name] ?? ""}
-                onChange={(e) =>
-                  setChoices({ ...choices, [name]: e.target.value as Category })
-                }
-              >
-                <option value="">選択してください</option>
-                {categoryIds.map((c) => (
-                  <option key={c} value={c}>
-                    {categories[c]}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ))}
+          <CategoryFields
+            names={unclassified}
+            choices={choices}
+            onChange={setChoices}
+          />
           <button className="primary" disabled={busy}>
             この店舗を選ぶ
           </button>
@@ -258,9 +274,7 @@ export function StorePicker({
                     className="branch-option"
                     type="button"
                     disabled={busy}
-                    onClick={() =>
-                      cached ? onStore(cached) : void importMenu(branch)
-                    }
+                    onClick={() => onStore(branch)}
                   >
                     <MapPin size={17} />
                     <span>

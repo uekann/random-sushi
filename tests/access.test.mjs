@@ -1,4 +1,5 @@
 import test from "node:test";
+import { officialMenu } from "./menu-fixture.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
@@ -25,6 +26,8 @@ test("production Worker protects pages, assets and API using signed Access ident
       d1Databases: ["DB"],
       serviceBindings: { ASSETS: () => new Response("private asset") },
       outboundService: async (req) => {
+        if (new URL(req.url).hostname === "www.akindo-sushiro.co.jp")
+          return officialMenu(req);
         assert.equal(req.url, issuer + "/cdn-cgi/access/certs");
         return Response.json({
           keys: [

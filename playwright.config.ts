@@ -13,7 +13,7 @@ export default defineConfig({
     viewport: { width: 390, height: 844 },
   },
   webServer: {
-    command: "node scripts/preview.mjs --test",
+    command: "node tests/browser-server.mjs",
     url: "http://127.0.0.1:18788",
     timeout: 90000,
     reuseExistingServer: false,

@@ -40,21 +40,35 @@ export interface Member {
   id: string;
   name: string;
 }
-export interface Assignment {
+export interface DrawnItem {
   id: string;
   memberId: string;
+  itemId?: string;
   name: string;
   price: number;
   category: Category;
   cancelled: boolean;
+  skipped?: false;
 }
+export type Assignment =
+  | DrawnItem
+  | {
+      id: string;
+      memberId: string;
+      skipped: true;
+      cancelled: true;
+      price: 0;
+    };
 export interface Round {
   id: string;
   at: string;
   assignments: Assignment[];
+  replaced?: DrawnItem[];
+  drawnBy?: string;
 }
 export interface Session {
   id: string;
+  sessionName?: string;
   store: Store;
   createdAt: string;
   members: Member[];
@@ -67,6 +81,7 @@ export interface Session {
 }
 export interface Invitation {
   id: string;
+  sessionName?: string;
   store: Store;
   memberCount: number;
 }
@@ -74,6 +89,7 @@ export interface Lobby {
   stores: Store[];
   recent: {
     id: string;
+    sessionName?: string;
     store: string;
     createdAt: string;
     memberName: string;
@@ -81,4 +97,6 @@ export interface Lobby {
   local: boolean;
 }
 export type SessionView = Session | Invitation;
+export const tableName = (s: SessionView) =>
+  s.sessionName || s.store.name + "の卓";
 export const yen = (n: number) => "¥" + n.toLocaleString("ja-JP");

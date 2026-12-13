@@ -49,31 +49,17 @@ test("location denial keeps name and area search usable, including for a new sto
   await input.fill("大阪府　いけだ");
   const result = page.locator(".branch-option").filter({ hasText: "池田店" });
   await expect(result).toContainText("大阪府池田市");
-  let imports = 0;
-  await page.route("**/api/stores", async (route) => {
-    const { storeId, categories } = route.request().postDataJSON();
-    expect(storeId).toBe("22");
-    imports++;
-    if (imports === 1)
-      await route.fulfill({ json: { needsCategories: ["季節の一品"] } });
-    else {
-      expect(categories).toEqual({ 季節の一品: "side" });
-      await route.fulfill({
-        json: {
-          id: "22",
-          name: "池田店",
-          updated: "2026-12-12",
-          source: "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=22",
-          count: 1,
-        },
-      });
-    }
-  });
   await result.click();
-  await page.getByLabel("季節の一品").selectOption("side");
-  await page.getByRole("button", { name: "この店舗を選ぶ" }).click();
   await expect(
     page.getByRole("button", { name: "店舗を変更：池田店" }),
   ).toBeVisible();
-  expect(imports).toBe(2);
+  await page.getByLabel("あなたの表示名").fill("幹事");
+  await page
+    .getByRole("button", { name: "この店舗でセッションを開始" })
+    .click();
+  await page.getByLabel("季節の一品").selectOption("side");
+  await page
+    .getByRole("button", { name: "この店舗でセッションを開始" })
+    .click();
+  await expect(page.getByRole("heading", { name: "池田店の卓" })).toBeVisible();
 });
